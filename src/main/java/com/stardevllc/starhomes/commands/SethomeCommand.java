@@ -1,13 +1,13 @@
 package com.stardevllc.starhomes.commands;
 
+import com.stardevllc.minecraft.actors.Actors;
+import com.stardevllc.minecraft.command.CommandContext;
+import com.stardevllc.minecraft.mojang.MojangProfile;
+import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import com.stardevllc.starhomes.Home;
 import com.stardevllc.starhomes.StarHomes;
 import com.stardevllc.starhomes.StarHomes.SetHomeInfo;
 import com.stardevllc.starhomes.StarHomes.SetHomeStatus;
-import com.stardevllc.minecraft.actors.Actors;
-import com.stardevllc.minecraft.command.flags.FlagResult;
-import com.stardevllc.minecraft.mojang.MojangProfile;
-import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -22,7 +22,9 @@ public class SethomeCommand extends BaseCommand {
     }
     
     @Override
-    public boolean execute(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public boolean execute(CommandContext context) {
+        CommandSender sender = context.sender();
+        String[] args = context.args();
         if (!(args.length > 0)) {
             plugin.getColors().coloredLegacy(sender, "&cYou must provide a home name.");
             return true;

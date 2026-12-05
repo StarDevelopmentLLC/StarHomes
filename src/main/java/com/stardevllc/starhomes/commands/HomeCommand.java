@@ -1,11 +1,11 @@
 package com.stardevllc.starhomes.commands;
 
+import com.stardevllc.minecraft.command.CommandContext;
+import com.stardevllc.minecraft.mojang.MojangProfile;
+import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import com.stardevllc.starhomes.Home;
 import com.stardevllc.starhomes.StarHomes;
 import com.stardevllc.starlib.collections.observable.list.ObservableList;
-import com.stardevllc.minecraft.command.flags.FlagResult;
-import com.stardevllc.minecraft.mojang.MojangProfile;
-import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -20,7 +20,9 @@ public class HomeCommand extends BaseCommand {
     }
     
     @Override
-    public boolean execute(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public boolean execute(CommandContext context) {
+        CommandSender sender = context.sender();
+        String[] args = context.args();
         Player player = (Player) sender;
         if (args.length == 0) {
             ObservableList<Home> homes = StarHomes.getHomes(player.getUniqueId());
@@ -78,7 +80,9 @@ public class HomeCommand extends BaseCommand {
     }
     
     @Override
-    public List<String> getCompletions(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public List<String> getCompletions(CommandContext context) {
+        CommandSender sender = context.sender();
+        String[] args = context.args();
         if (args.length != 1) {
             return List.of();
         }

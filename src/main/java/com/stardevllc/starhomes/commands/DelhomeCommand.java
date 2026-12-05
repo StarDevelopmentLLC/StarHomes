@@ -1,7 +1,7 @@
 package com.stardevllc.starhomes.commands;
 
 import com.stardevllc.minecraft.actors.Actors;
-import com.stardevllc.minecraft.command.flags.FlagResult;
+import com.stardevllc.minecraft.command.CommandContext;
 import com.stardevllc.minecraft.mojang.MojangProfile;
 import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import com.stardevllc.starhomes.Home;
@@ -22,7 +22,9 @@ public class DelhomeCommand extends BaseCommand {
     }
     
     @Override
-    public boolean execute(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public boolean execute(CommandContext context) {
+        CommandSender sender = context.sender();
+        String[] args = context.args();
         if (!(args.length > 0)) {
             plugin.getColors().coloredLegacy(sender, "&cYou must provide a home name.");
             return true;
@@ -96,7 +98,9 @@ public class DelhomeCommand extends BaseCommand {
     }
     
     @Override
-    public List<String> getCompletions(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public List<String> getCompletions(CommandContext context) {
+        CommandSender sender = context.sender();
+        String[] args = context.args();
         if (args.length != 1) {
             return List.of();
         }
